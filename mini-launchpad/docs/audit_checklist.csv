@@ -1,0 +1,20 @@
+layer,item,status,risk,fix
+Accounts,Oracle admin signer + has_one,implemented,,
+Accounts,Oracle PDA seeds and bump,implemented,,
+Accounts,Minter config PDA seeds and bump,implemented,,
+Accounts,Treasury bound to config,implemented,,
+Accounts,Oracle state bound to config,implemented,,
+Accounts,Oracle program bound to config,implemented,,
+Accounts,UncheckedAccount minimized,implemented,,
+Logic,Invalid zero oracle price rejected,implemented,,
+Logic,Invalid zero mint fee rejected,implemented,,
+Logic,Stale oracle rejected by consumer,not implemented,consumer can mint with stale price,add MAX_STALENESS_SLOTS check and StaleOracle error
+Logic,Replay/idempotency for oracle update,not applicable,price updates are intentionally repeatable,
+Economics,Fee calculation uses checked arithmetic,implemented,,
+Economics,Decimals are checked,implemented,,
+Economics,Price jump sanity check,not implemented,compromised feeder can publish extreme but positive price,add max delta or TWAP guard
+Upgradeability,Upgrade authority procedure documented,not implemented,single-key operational risk may remain,use multisig/timelock and document rotation
+Observability,Token mint event emitted,implemented,,
+Economics,Fee rounding,not implemented,positive USD fee may become zero,round up to lamport
+Observability,Oracle update event,not implemented,no dedicated price update event,emit PriceUpdated
+Accounts,Oracle config initialization,not implemented,invalid oracle addresses can make minter unusable,validate program ID and canonical PDA

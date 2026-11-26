@@ -1,0 +1,24 @@
+default:
+    @just --list
+install:
+    make install
+validator:
+    make validator
+keys:
+    make keys
+build:
+    make build
+deploy:
+    make deploy
+init:
+    make init
+update:
+    make update
+mint:
+    make mint
+backend:
+    make backend
+frontend:
+    make frontend
+test:
+    make test
